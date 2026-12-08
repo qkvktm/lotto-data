@@ -30,6 +30,13 @@ def row(it):
 
 def main():
     data = json.load(open(PATH, encoding="utf-8"))
+    # 건강 검사: 이미 가진 마지막 회차를 다시 받아 똑같은지 봐요. 다르면 사이트가 바뀐 거라 실패로 멈춰요.
+    last = len(data["d"])
+    it = fetch(last)
+    if not it or row(it)[:7] != data["d"][-1][:7]:
+        print(f"건강 검사 실패: {last}회를 제대로 못 받아왔어요. 동행복권 사이트가 바뀌었는지 확인이 필요해요.")
+        return 1
+    print(f"건강 검사 통과: {last}회 확인")
     added = 0
     while added < 10:
         nxt = len(data["d"]) + 1
