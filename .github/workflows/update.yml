@@ -2,9 +2,11 @@ name: 로또 당첨번호 자동 수집
 
 on:
   schedule:
-    - cron: "5 12 * * 6"   # 토 21:05 KST
-    - cron: "40 12 * * 6"  # 토 21:40 KST (다시 시도)
-    - cron: "0 0 * * 0"    # 일 09:00 KST (다시 시도)
+    - cron: "17 12 * * 6"  # 토 21:17 KST
+    - cron: "47 12 * * 6"  # 토 21:47 KST (다시 시도)
+    - cron: "23 14 * * 6"  # 토 23:23 KST (다시 시도)
+    - cron: "11 0 * * 0"   # 일 09:11 KST (다시 시도)
+    - cron: "37 3 * * 0"   # 일 12:37 KST (다시 시도)
   workflow_dispatch: {}
 
 permissions:
